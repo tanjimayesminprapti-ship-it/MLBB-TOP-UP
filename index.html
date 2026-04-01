@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Topup Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f0f2f5; color: #333; }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(90deg, #0f172a, #1e3a8a);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-logo { color: #fbbf24; font-weight: bold; font-size: 1.2rem; }
+        .nav-icons { color: white; display: flex; gap: 15px; align-items: center; }
+
+        /* Main Card */
+        .container { padding: 15px; max-width: 600px; margin: auto; }
+        .card { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* ID Verification Section */
+        .section-title { font-size: 14px; font-weight: bold; margin-bottom: 10px; color: #1e3a8a; border-left: 4px solid #fbbf24; padding-left: 8px; }
+        .input-row { display: flex; gap: 10px; margin-bottom: 10px; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        .btn-verify { background: #fbbf24; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin-bottom: 20px; }
+
+        /* Product Selection */
+        .diamond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .diamond-item { border: 2px solid #eee; padding: 15px; border-radius: 10px; text-align: center; cursor: pointer; }
+        .diamond-item.active { border-color: #3b82f6; background: #eff6ff; }
+
+        /* Payment Section */
+        .payment-grid { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; padding-bottom: 10px; }
+        .pay-method { min-width: 80px; height: 50px; border: 1px solid #ddd; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 12px; }
+
+        /* Comment Section */
+        .comment-section { margin-top: 25px; border-top: 1px solid #eee; padding-top: 15px; }
+        textarea { width: 100%; height: 80px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 10px; resize: none; }
+        .btn-comment { background: #333; color: white; border: none; padding: 8px 15px; border-radius: 5px; margin-top: 5px; cursor: pointer; }
+
+        /* Add to Cart Button */
+        .btn-cart { width: 100%; padding: 15px; background: #3b82f6; color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; margin-top: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-icons"><i class="fas fa-bars"></i></div>
+        <div class="nav-logo">MLBB DIAMOND</div>
+        <div class="nav-icons">
+            <i class="far fa-user"></i>
+            <span style="background: #4f46e5; padding: 4px 10px; border-radius: 5px; font-size: 12px;">Cart</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <div class="section-title">1. ENTER USER ID & ZONE ID</div>
+            <div class="input-row">
+                <input type="number" id="uid" placeholder="User ID">
+                <input type="number" id="zid" placeholder="Zone ID">
+            </div>
+            <button class="btn-verify" onclick="verifyID()">Verify User</button>
+
+            <div class="section-title">2. SELECT DIAMONDS</div>
+            <select id="diamondSelect" class="btn-verify" style="background: white; border: 1px solid #ddd;">
+                <option value="4.99">500 Diamonds - €4.99</option>
+                <option value="9.99">1000 Diamonds - €9.99</option>
+                <option value="19.99">2500 Diamonds - €19.99</option>
+            </select>
+
+            <div class="section-title">3. PAYMENT METHOD</div>
+            <div class="payment-grid">
+                <div class="pay-method" style="background: #e2136e; color: white;">Bkash</div>
+                <div class="pay-method" style="background: #f7941d; color: white;">Nagad</div>
+                <div class="pay-method" style="background: #622d91; color: white;">Rocket</div>
+                <div class="pay-method" style="background: #0070ba; color: white;">PayPal</div>
+            </div>
+
+            <button class="btn-cart" onclick="addToCart()">Add to Cart</button>
+
+            <div class="comment-section">
+                <div class="section-title">REVIEWS & COMMENTS</div>
+                <div id="commentList" style="font-size: 13px; margin-bottom: 10px; color: #666;">No reviews yet.</div>
+                <textarea id="commentBox" placeholder="Write your comment here..."></textarea>
+                <button class="btn-comment" onclick="postComment()">Post Comment</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function verifyID() {
+            const uid = document.getElementById('uid').value;
+            const zid = document.getElementById('zid').value;
+            if(uid && zid) {
+                alert("Verifying User: " + uid + "(" + zid + ")... \nUser Found: Player_One ✅");
+            } else {
+                alert("Please enter both IDs!");
+            }
+        }
+
+        function addToCart() {
+            const price = document.getElementById('diamondSelect').value;
+            alert("Added to cart! Total: €" + price);
+        }
+
+        function postComment() {
+            const box = document.getElementById('commentBox');
+            const list = document.getElementById('commentList');
+            if(box.value) {
+                list.innerHTML = "<strong>You:</strong> " + box.value + "<br>" + list.innerHTML;
+                box.value = "";
+                alert("Comment posted!");
+            }
+        }
+    </script>
+
+</body>
+</html>
